@@ -1,0 +1,17 @@
+{
+  "name": "Armario Inteligente",
+  "short_name": "Mi Armario",
+  "description": "Tu armario digital 100% local con generador de outfits, paletas de color y maleta.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F5F2",
+  "theme_color": "#1C1B1A",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
