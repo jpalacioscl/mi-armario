@@ -16,6 +16,7 @@ import {
   validOption
 } from './utils/sanitize.js';
 
+const APP_VERSION = 'v2.0.0';
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
 const CATEGORIES = ['Todas', 'Superior', 'Inferior', 'Abrigo', 'Calzado', 'Accesorio', 'En lavado'];
 const WEEK_DAYS = [
@@ -1253,6 +1254,9 @@ async function openDataModal() {
   const blobInfo = stats.blobCount > 0 ? `, ${stats.blobCount} fotos Blob` : '';
   $('storageStats').textContent = `${stats.garments} prendas${blobInfo}, ${stats.favorites} favoritos, ${stats.wearHistory} usos (~${kb} KB)`;
 
+  const versionBadge = $('appVersionBadge');
+  if (versionBadge) versionBadge.textContent = APP_VERSION;
+
   const statusEl = $('pwaStatusLine');
   if (statusEl) {
     const swReady = 'serviceWorker' in navigator && Boolean(navigator.serviceWorker.controller);
@@ -1268,7 +1272,7 @@ async function openDataModal() {
         }
       }
     } catch (_) {}
-    statusEl.textContent = `PWA offline: ${swReady ? 'Activo ✓' : 'Instalándose o sin HTTPS'}${appMode} · Motor: ${repo.driverName}${quotaTxt}`;
+    statusEl.textContent = `Versión ${APP_VERSION} · PWA offline: ${swReady ? 'Activo ✓' : 'Instalándose o sin HTTPS'}${appMode} · Motor: ${repo.driverName}${quotaTxt}`;
   }
   updateInstallButtons();
   $('dataModal').classList.add('open');
