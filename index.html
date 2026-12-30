@@ -2,14 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1C1B1A" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Mi Armario" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <title>Armario Inteligente</title>
   <style>
     :root {
@@ -560,6 +561,32 @@
       text-overflow: ellipsis;
     }
     .toast.show { display: block; }
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 960px;
+      margin: 10px auto 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .status-banner.show { display: flex; }
+    .status-banner.offline {
+      background: #FAF3E8;
+      border: 1px solid #E5D4BA;
+      color: #6E4B22;
+    }
+    .status-banner.update {
+      background: #E9F4EE;
+      border: 1px solid #BFE0CE;
+      color: var(--success);
+    }
+    .status-banner-wrap {
+      padding: 0 16px;
+    }
   </style>
 </head>
 <body>
@@ -572,10 +599,21 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="btn btn-accent btn-sm" id="btnInstallHeader" style="display:none" onclick="promptInstallApp()">📲 Instalar</button>
       <button class="btn btn-soft btn-sm" onclick="openDataModal()">💾 Datos</button>
       <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Prenda</button>
     </div>
   </header>
+
+  <div class="status-banner-wrap">
+    <div id="offlineBanner" class="status-banner offline" role="status" aria-live="polite">
+      <span>📡 <b>Modo sin conexión:</b> tu armario, outfits locales, semana y maleta siguen disponibles.</span>
+    </div>
+    <div id="swUpdateBanner" class="status-banner update" role="status" aria-live="polite">
+      <span>✨ Hay una versión actualizada de la app lista.</span>
+      <button class="btn btn-success btn-sm" style="background:#fff;flex-shrink:0" onclick="window.location.reload()">Actualizar</button>
+    </div>
+  </div>
 
   <main>
     <!-- TAB 1: ARMARIO -->
@@ -814,8 +852,11 @@
       </p>
       <div class="card" style="background:var(--bg);box-shadow:none;padding:12px">
         <div style="font-size:13px"><b>Resumen:</b> <span id="storageStats">Calculando...</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px" id="pwaStatusLine">Modo offline (PWA): verificando...</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+        <button class="btn btn-accent" id="btnInstallModal" style="display:none" onclick="promptInstallApp()">📲 Instalar app en este dispositivo</button>
+        <div id="installHint" style="display:none;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 11px;line-height:1.45"></div>
         <button class="btn btn-primary" onclick="exportBackup()">⬇️ Exportar respaldo completo (.json)</button>
         <label class="btn btn-soft" style="margin:0;cursor:pointer">
           ⬆️ Importar respaldo (.json)
@@ -848,6 +889,7 @@
     let editingGarmentId = null;
     let detectedWeatherMeta = null;
     let pickingForDay = null;
+    let deferredInstallPrompt = null;
 
     const CATEGORIES = ['Todas', 'Superior', 'Inferior', 'Abrigo', 'Calzado', 'Accesorio', 'En lavado'];
     const WEEK_DAYS = [
@@ -860,11 +902,130 @@
       { key: 'dom', label: 'Domingo', defaultOccasion: 'Casual' }
     ];
 
+    let toastTimer = null;
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2600);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function updateOfflineUI(announce = false) {
+      const offline = !navigator.onLine;
+      const banner = document.getElementById('offlineBanner');
+      if (banner) banner.classList.toggle('show', offline);
+      if (announce) {
+        toast(offline ? 'Sin conexión: usando modo offline local' : 'Conexión restablecida');
+      }
+    }
+
+    function initConnectivityStatus() {
+      updateOfflineUI(false);
+      window.addEventListener('offline', () => updateOfflineUI(true));
+      window.addEventListener('online', () => updateOfflineUI(true));
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function updateInstallButtons() {
+      const standalone = isStandaloneMode();
+      const hdrBtn = document.getElementById('btnInstallHeader');
+      const modalBtn = document.getElementById('btnInstallModal');
+      const hint = document.getElementById('installHint');
+      if (hdrBtn) hdrBtn.style.display = (!standalone && deferredInstallPrompt) ? 'inline-flex' : 'none';
+      if (modalBtn) modalBtn.style.display = standalone ? 'none' : 'inline-flex';
+      if (hint && standalone) hint.style.display = 'none';
+    }
+
+    function initInstallPrompt() {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallButtons();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallButtons();
+        toast('¡App instalada correctamente! ✓');
+      });
+
+      const mq = window.matchMedia('(display-mode: standalone)');
+      if (mq.addEventListener) mq.addEventListener('change', updateInstallButtons);
+      updateInstallButtons();
+    }
+
+    async function promptInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        updateInstallButtons();
+        if (choice && choice.outcome === 'accepted') {
+          toast('Instalando Armario Inteligente...');
+        } else {
+          toast('Instalación cancelada');
+        }
+        return;
+      }
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const hintText = isIOS
+        ? 'En iPhone/iPad (Safari): toca el botón <b>Compartir</b> y elige <b>"Agregar a inicio"</b>.'
+        : 'Si Chrome no abrió el instalador automático (por ejemplo si ya estaba instalada o se cerró antes), usa el menú <b>⋮ → Transmitir, guardar y compartir → Instalar página como app…</b> (en ventana normal, no incógnito).';
+
+      const hint = document.getElementById('installHint');
+      if (hint) {
+        hint.innerHTML = hintText;
+        hint.style.display = 'block';
+      }
+      if (!document.getElementById('dataModal').classList.contains('open')) {
+        openDataModal();
+      }
+    }
+
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      const isSecureLocal = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!isSecureLocal) return;
+
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let refreshNotified = false;
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || refreshNotified) return;
+        refreshNotified = true;
+        const banner = document.getElementById('swUpdateBanner');
+        if (banner) banner.classList.add('show');
+      });
+
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+          reg.addEventListener('updatefound', () => {
+            const worker = reg.installing;
+            if (!worker) return;
+            worker.addEventListener('statechange', () => {
+              if (worker.state === 'installed' && !hadController) {
+                toast('App lista para funcionar sin conexión ✓');
+              }
+            });
+          });
+        } catch (err) {
+          console.warn('No se pudo registrar el Service Worker:', err);
+        }
+      });
+    }
+
+    async function requestPersistentStorage() {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          await navigator.storage.persist();
+        }
+      } catch (_) {}
     }
 
     function openDB() {
@@ -933,6 +1094,8 @@
       wearHistory = getMeta('wearHistory', []);
       document.getElementById('geminiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
       updateAiButtonVisibility();
+      initConnectivityStatus();
+      requestPersistentStorage();
       renderAll();
     }
 
@@ -1222,6 +1385,10 @@
     }
 
     function detectWeather() {
+      if (!navigator.onLine) {
+        toast('Sin conexión: selecciona el clima manualmente');
+        return;
+      }
       if (!navigator.geolocation) {
         toast('Tu navegador no soporta geolocalización');
         return;
@@ -1235,6 +1402,7 @@
           const { latitude, longitude } = pos.coords;
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude.toFixed(4)}&longitude=${longitude.toFixed(4)}&current=temperature_2m,weather_code&timezone=auto`;
           const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           const temp = Math.round(data.current.temperature_2m);
           const code = data.current.weather_code;
@@ -1289,7 +1457,7 @@
       let note = '';
 
       const apiKey = localStorage.getItem('gemini_api_key');
-      if (apiKey) {
+      if (apiKey && navigator.onLine) {
         try {
           const res = await askGeminiForOutfit(apiKey, cleanPool, occasion, weather);
           if (res && res.ids.length >= 2) {
@@ -1776,6 +1944,24 @@
       const payload = JSON.stringify({ garments, favorites, activeSuitcase, weeklyPlan, wearHistory });
       const kb = (new Blob([payload]).size / 1024).toFixed(1);
       document.getElementById('storageStats').textContent = `${garments.length} prendas, ${favorites.length} favoritos, ${wearHistory.length} usos (~${kb} KB)`;
+      const statusEl = document.getElementById('pwaStatusLine');
+      if (statusEl) {
+        const swReady = 'serviceWorker' in navigator && Boolean(navigator.serviceWorker.controller);
+        const appMode = isStandaloneMode() ? ' · App instalada ✓' : '';
+        let quotaTxt = '';
+        try {
+          if (navigator.storage && navigator.storage.estimate) {
+            const est = await navigator.storage.estimate();
+            if (est.quota) {
+              const usedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+              const quotaMb = Math.round(est.quota / (1024 * 1024));
+              quotaTxt = ` · Uso navegador: ${usedMb} MB / ${quotaMb} MB`;
+            }
+          }
+        } catch (_) {}
+        statusEl.textContent = `Modo offline (PWA): ${swReady ? 'Activo ✓' : 'Instalándose o sin HTTPS'}${appMode}${quotaTxt}`;
+      }
+      updateInstallButtons();
       document.getElementById('dataModal').classList.add('open');
     }
 
@@ -1835,6 +2021,10 @@
 
     // --- INTEGRACIÓN OPCIONAL GEMINI ---
     async function analyzePhotoWithGemini() {
+      if (!navigator.onLine) {
+        toast('Sin conexión: completa los campos manualmente');
+        return;
+      }
       const key = localStorage.getItem('gemini_api_key');
       if (!key || !pendingPhotoBase64 || pendingPhotoBase64.startsWith('data:image/svg')) {
         toast('Sube una foto real y configura tu API Key primero');
@@ -1855,6 +2045,7 @@
             }]
           })
         });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
         const jsonMatch = txt.match(/\{[\s\S]*\}/);
@@ -1885,6 +2076,7 @@
           }]
         })
       });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
       const jsonMatch = txt.match(/\{[\s\S]*\}/);
@@ -1943,6 +2135,8 @@
       return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
+    initInstallPrompt();
+    registerServiceWorker();
     init();
   </script>
 </body>
