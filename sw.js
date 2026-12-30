@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'mi-armario-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 
 const PRECACHE_ASSETS = [
   './',
@@ -10,7 +10,12 @@ const PRECACHE_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './js/app.js',
+  './js/utils/sanitize.js',
+  './js/utils/media.js',
+  './js/storage/repository.js',
+  './js/storage/indexeddb-repository.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -77,7 +82,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Estrategia Stale-While-Revalidate para activos estáticos locales
+  // Estrategia Stale-While-Revalidate para activos estáticos locales (HTML, JS, JSON, PNG)
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);

@@ -264,15 +264,15 @@
       gap: 5px;
     }
     .icon-btn {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 14px;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
     }
     .icon-btn.active-laundry {
       background: var(--laundry);
@@ -599,9 +599,9 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn btn-accent btn-sm" id="btnInstallHeader" style="display:none" onclick="promptInstallApp()">📲 Instalar</button>
-      <button class="btn btn-soft btn-sm" onclick="openDataModal()">💾 Datos</button>
-      <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ Prenda</button>
+      <button class="btn btn-accent btn-sm" id="btnInstallHeader" style="display:none" data-action="install-app">📲 Instalar</button>
+      <button class="btn btn-soft btn-sm" data-action="open-data">💾 Datos</button>
+      <button class="btn btn-primary btn-sm" data-action="open-add">+ Prenda</button>
     </div>
   </header>
 
@@ -611,7 +611,7 @@
     </div>
     <div id="swUpdateBanner" class="status-banner update" role="status" aria-live="polite">
       <span>✨ Hay una versión actualizada de la app lista.</span>
-      <button class="btn btn-success btn-sm" style="background:#fff;flex-shrink:0" onclick="window.location.reload()">Actualizar</button>
+      <button class="btn btn-success btn-sm" style="background:#fff;flex-shrink:0" data-action="reload-app">Actualizar</button>
     </div>
   </div>
 
@@ -626,9 +626,9 @@
     <!-- TAB 2: OUTFIT DE HOY + FAVORITOS + HISTORIAL -->
     <section id="tab-outfit" class="tab-panel">
       <div class="segmented">
-        <button class="seg-btn active" data-sub="today" onclick="switchOutfitSub('today')">✨ Hoy</button>
-        <button class="seg-btn" data-sub="favs" onclick="switchOutfitSub('favs')">♥ Favoritos</button>
-        <button class="seg-btn" data-sub="history" onclick="switchOutfitSub('history')">📊 Historial</button>
+        <button class="seg-btn active" data-action="switch-outfit-sub" data-sub="today">✨ Hoy</button>
+        <button class="seg-btn" data-action="switch-outfit-sub" data-sub="favs">♥ Favoritos</button>
+        <button class="seg-btn" data-action="switch-outfit-sub" data-sub="history">📊 Historial</button>
       </div>
 
       <!-- SUB-VISTA: HOY -->
@@ -636,13 +636,13 @@
         <div class="card">
           <div class="weather-bar" id="weatherBar">
             <div class="weather-info">
-              <span style="font-size:22px" id="weatherEmoji">🌤️</span>
+              <span style="font-size:22px" id="weatherEmoji" aria-hidden="true">🌤️</span>
               <div>
                 <strong id="weatherTitle">Clima manual</strong>
                 <small id="weatherDesc">Toca detectar para leer la temperatura actual</small>
               </div>
             </div>
-            <button class="btn btn-soft btn-sm" id="btnWeather" onclick="detectWeather()">📍 Detectar</button>
+            <button class="btn btn-soft btn-sm" id="btnWeather" data-action="detect-weather">📍 Detectar</button>
           </div>
           <div class="form-grid">
             <div class="field">
@@ -661,11 +661,11 @@
                 <option value="Templado">Templado (16° - 22°C)</option>
                 <option value="Caluroso">Caluroso (+23°C)</option>
                 <option value="Fresco">Fresco (10° - 15°C)</option>
-                <option value="Frío">Frío / Lluvia (-10°C)</option>
+                <option value="Frío">Frío / Lluvia (&lt; 10°C)</option>
               </select>
             </div>
           </div>
-          <button class="btn btn-primary" style="width:100%" id="btnGenerateOutfit" onclick="generateOutfit()">✨ Generar outfit con ropa limpia</button>
+          <button class="btn btn-primary" style="width:100%" id="btnGenerateOutfit" data-action="generate-outfit">✨ Generar outfit con ropa limpia</button>
         </div>
         <div id="outfitResult"></div>
       </div>
@@ -687,14 +687,14 @@
       <div class="card">
         <div class="section-head" style="margin-bottom:8px">
           <h2>Planificador semanal</h2>
-          <button class="btn btn-danger btn-sm" onclick="clearWeeklyPlan()">Limpiar</button>
+          <button class="btn btn-danger btn-sm" data-action="clear-week">Limpiar</button>
         </div>
         <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">
           Organiza tus tenidas sin repetir prendas limpias durante la semana.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary btn-sm" style="flex:1" onclick="autoPlanWeek(false)">✨ Auto-armar Lun–Vie</button>
-          <button class="btn btn-soft btn-sm" style="flex:1" onclick="autoPlanWeek(true)">📅 Auto-armar toda la semana</button>
+          <button class="btn btn-primary btn-sm" style="flex:1" data-action="auto-week" data-weekend="false">✨ Auto-armar Lun–Vie</button>
+          <button class="btn btn-soft btn-sm" style="flex:1" data-action="auto-week" data-weekend="true">📅 Auto-armar toda la semana</button>
         </div>
       </div>
       <div id="weekContainer"></div>
@@ -704,7 +704,7 @@
     <section id="tab-colors" class="tab-panel">
       <div class="section-head">
         <h2>Combinaciones por color</h2>
-        <button class="btn btn-soft btn-sm" onclick="renderColorPalettes()">🔄 Recalcular</button>
+        <button class="btn btn-soft btn-sm" data-action="recalc-colors">🔄 Recalcular</button>
       </div>
       <div id="palettesContainer"></div>
     </section>
@@ -734,36 +734,36 @@
             <option value="Frío">Clima frío / Ciudad</option>
           </select>
         </div>
-        <button class="btn btn-primary" style="width:100%" onclick="generateSuitcase()">🧳 Armar maleta cápsula</button>
+        <button class="btn btn-primary" style="width:100%" data-action="generate-suitcase">🧳 Armar maleta cápsula</button>
       </div>
       <div id="suitcaseContainer"></div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="closet" onclick="switchTab('closet')">
-      <span class="ico">👔</span><span>Armario</span>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-action="switch-tab" data-tab="closet">
+      <span class="ico" aria-hidden="true">👔</span><span>Armario</span>
     </button>
-    <button class="nav-btn" data-tab="outfit" onclick="switchTab('outfit')">
-      <span class="ico">✨</span><span>Outfit</span>
+    <button class="nav-btn" data-action="switch-tab" data-tab="outfit">
+      <span class="ico" aria-hidden="true">✨</span><span>Outfit</span>
     </button>
-    <button class="nav-btn" data-tab="week" onclick="switchTab('week')">
-      <span class="ico">📅</span><span>Semana</span>
+    <button class="nav-btn" data-action="switch-tab" data-tab="week">
+      <span class="ico" aria-hidden="true">📅</span><span>Semana</span>
     </button>
-    <button class="nav-btn" data-tab="colors" onclick="switchTab('colors')">
-      <span class="ico">🎨</span><span>Colores</span>
+    <button class="nav-btn" data-action="switch-tab" data-tab="colors">
+      <span class="ico" aria-hidden="true">🎨</span><span>Colores</span>
     </button>
-    <button class="nav-btn" data-tab="suitcase" onclick="switchTab('suitcase')">
-      <span class="ico">🧳</span><span>Maleta</span>
+    <button class="nav-btn" data-action="switch-tab" data-tab="suitcase">
+      <span class="ico" aria-hidden="true">🧳</span><span>Maleta</span>
     </button>
   </nav>
 
   <!-- MODAL AGREGAR / EDITAR PRENDA -->
   <div class="modal-backdrop" id="addModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
       <div class="modal-head">
         <h3 id="addModalTitle">Agregar prenda</h3>
-        <button class="btn btn-soft btn-sm" onclick="closeModal('addModal')">✕</button>
+        <button class="btn btn-soft btn-sm" data-action="close-modal" data-modal="addModal" aria-label="Cerrar">✕</button>
       </div>
       <div class="preview-box" id="photoPreview">
         <span style="color:var(--muted);font-size:13px">Toma una foto o elige de tu galería</span>
@@ -771,9 +771,9 @@
       <div class="field" style="display:flex;gap:8px;flex-wrap:wrap">
         <label class="btn btn-soft btn-sm" style="margin:0;cursor:pointer;flex:1">
           📷 Subir / Cambiar foto
-          <input type="file" id="itemPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)" />
+          <input type="file" id="itemPhotoInput" accept="image/*" style="display:none" />
         </label>
-        <button class="btn btn-outline btn-sm" id="btnAiTag" style="display:none" onclick="analyzePhotoWithGemini()">✨ Autocompletar IA</button>
+        <button class="btn btn-outline btn-sm" id="btnAiTag" style="display:none" data-action="ai-tag">✨ Autocompletar IA</button>
       </div>
       <div class="field">
         <label for="itemName">Nombre de la prenda</label>
@@ -803,7 +803,7 @@
       <div class="form-grid">
         <div class="field">
           <label for="itemColorName">Color principal</label>
-          <select id="itemColorName" onchange="syncColorHex()">
+          <select id="itemColorName">
             <option value="Blanco" data-hex="#F4F4F0">Blanco</option>
             <option value="Negro" data-hex="#1E1E1E">Negro</option>
             <option value="Azul marino" data-hex="#1F324D">Azul marino</option>
@@ -825,16 +825,16 @@
         <input type="checkbox" id="itemInLaundry" style="width:18px;height:18px;accent-color:var(--laundry)" />
         <label for="itemInLaundry" style="margin:0;cursor:pointer;color:var(--ink)">🧺 Actualmente en la lavadora</label>
       </div>
-      <button class="btn btn-primary" style="width:100%" id="btnSaveGarment" onclick="saveGarment()">Guardar en mi armario</button>
+      <button class="btn btn-primary" style="width:100%" id="btnSaveGarment" data-action="save-garment">Guardar en mi armario</button>
     </div>
   </div>
 
   <!-- MODAL ELEGIR FAVORITO PARA UN DÍA -->
   <div class="modal-backdrop" id="pickFavModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pickFavTitle">
       <div class="modal-head">
         <h3 id="pickFavTitle">Elegir favorito</h3>
-        <button class="btn btn-soft btn-sm" onclick="closeModal('pickFavModal')">✕</button>
+        <button class="btn btn-soft btn-sm" data-action="close-modal" data-modal="pickFavModal" aria-label="Cerrar">✕</button>
       </div>
       <div id="pickFavList"></div>
     </div>
@@ -842,1302 +842,39 @@
 
   <!-- MODAL DATOS Y RESPALDO -->
   <div class="modal-backdrop" id="dataModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
       <div class="modal-head">
-        <h3>Datos y Respaldo Local</h3>
-        <button class="btn btn-soft btn-sm" onclick="closeModal('dataModal')">✕</button>
+        <h3 id="dataModalTitle">Datos y Respaldo Local</h3>
+        <button class="btn btn-soft btn-sm" data-action="close-modal" data-modal="dataModal" aria-label="Cerrar">✕</button>
       </div>
       <p style="font-size:13px;color:var(--muted);margin-top:0">
-        Tus fotos, plan semanal e historial se guardan exclusivamente en la base de datos interna (<b>IndexedDB</b>) de este navegador.
+        Tus fotos (en formato binario <b>Blob</b>), plan semanal e historial se guardan exclusivamente en la base de datos interna (<b>IndexedDB</b>) de este navegador.
       </p>
       <div class="card" style="background:var(--bg);box-shadow:none;padding:12px">
         <div style="font-size:13px"><b>Resumen:</b> <span id="storageStats">Calculando...</span></div>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px" id="pwaStatusLine">Modo offline (PWA): verificando...</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px" id="pwaStatusLine">PWA offline: verificando...</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
-        <button class="btn btn-accent" id="btnInstallModal" style="display:none" onclick="promptInstallApp()">📲 Instalar app en este dispositivo</button>
+        <button class="btn btn-accent" id="btnInstallModal" style="display:none" data-action="install-app">📲 Instalar app en este dispositivo</button>
         <div id="installHint" style="display:none;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 11px;line-height:1.45"></div>
-        <button class="btn btn-primary" onclick="exportBackup()">⬇️ Exportar respaldo completo (.json)</button>
+        <button class="btn btn-primary" data-action="export-backup">⬇️ Exportar respaldo completo (.json)</button>
         <label class="btn btn-soft" style="margin:0;cursor:pointer">
           ⬆️ Importar respaldo (.json)
-          <input type="file" accept="application/json" style="display:none" onchange="importBackup(event)" />
+          <input type="file" id="backupFileInput" accept="application/json" style="display:none" />
         </label>
-        <button class="btn btn-outline" onclick="loadSampleWardrobe()">🧥 Cargar armario de ejemplo (12 prendas)</button>
-        <button class="btn btn-danger" onclick="clearAllData()">🗑️ Borrar todos los datos locales</button>
+        <button class="btn btn-outline" data-action="load-sample">🧥 Cargar armario de ejemplo (12 prendas)</button>
+        <button class="btn btn-danger" data-action="clear-all">🗑️ Borrar todos los datos locales</button>
       </div>
       <div style="border-top:1px solid var(--border);padding-top:14px">
         <label for="geminiKeyInput">API Key de Gemini (guardada solo en este navegador)</label>
         <input type="password" id="geminiKeyInput" placeholder="AIza..." />
-        <button class="btn btn-soft btn-sm" style="margin-top:8px" onclick="saveGeminiKey()">Guardar clave</button>
+        <button class="btn btn-soft btn-sm" style="margin-top:8px" data-action="save-gemini-key">Guardar clave</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const DB_NAME = 'ArmarioInteligenteLocalDB';
-    const DB_VERSION = 1;
-    let db = null;
-    let garments = [];
-    let favorites = [];
-    let activeSuitcase = null;
-    let weeklyPlan = {};
-    let wearHistory = [];
-    let activeCategory = 'Todas';
-    let pendingPhotoBase64 = '';
-    let editingGarmentId = null;
-    let detectedWeatherMeta = null;
-    let pickingForDay = null;
-    let deferredInstallPrompt = null;
-
-    const CATEGORIES = ['Todas', 'Superior', 'Inferior', 'Abrigo', 'Calzado', 'Accesorio', 'En lavado'];
-    const WEEK_DAYS = [
-      { key: 'lun', label: 'Lunes', defaultOccasion: 'Oficina' },
-      { key: 'mar', label: 'Martes', defaultOccasion: 'Oficina' },
-      { key: 'mie', label: 'Miércoles', defaultOccasion: 'Smart Casual' },
-      { key: 'jue', label: 'Jueves', defaultOccasion: 'Smart Casual' },
-      { key: 'vie', label: 'Viernes', defaultOccasion: 'Casual' },
-      { key: 'sab', label: 'Sábado', defaultOccasion: 'Salida' },
-      { key: 'dom', label: 'Domingo', defaultOccasion: 'Casual' }
-    ];
-
-    let toastTimer = null;
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function updateOfflineUI(announce = false) {
-      const offline = !navigator.onLine;
-      const banner = document.getElementById('offlineBanner');
-      if (banner) banner.classList.toggle('show', offline);
-      if (announce) {
-        toast(offline ? 'Sin conexión: usando modo offline local' : 'Conexión restablecida');
-      }
-    }
-
-    function initConnectivityStatus() {
-      updateOfflineUI(false);
-      window.addEventListener('offline', () => updateOfflineUI(true));
-      window.addEventListener('online', () => updateOfflineUI(true));
-    }
-
-    function isStandaloneMode() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    }
-
-    function updateInstallButtons() {
-      const standalone = isStandaloneMode();
-      const hdrBtn = document.getElementById('btnInstallHeader');
-      const modalBtn = document.getElementById('btnInstallModal');
-      const hint = document.getElementById('installHint');
-      if (hdrBtn) hdrBtn.style.display = (!standalone && deferredInstallPrompt) ? 'inline-flex' : 'none';
-      if (modalBtn) modalBtn.style.display = standalone ? 'none' : 'inline-flex';
-      if (hint && standalone) hint.style.display = 'none';
-    }
-
-    function initInstallPrompt() {
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        updateInstallButtons();
-      });
-
-      window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
-        updateInstallButtons();
-        toast('¡App instalada correctamente! ✓');
-      });
-
-      const mq = window.matchMedia('(display-mode: standalone)');
-      if (mq.addEventListener) mq.addEventListener('change', updateInstallButtons);
-      updateInstallButtons();
-    }
-
-    async function promptInstallApp() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        updateInstallButtons();
-        if (choice && choice.outcome === 'accepted') {
-          toast('Instalando Armario Inteligente...');
-        } else {
-          toast('Instalación cancelada');
-        }
-        return;
-      }
-
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      const hintText = isIOS
-        ? 'En iPhone/iPad (Safari): toca el botón <b>Compartir</b> y elige <b>"Agregar a inicio"</b>.'
-        : 'Si Chrome no abrió el instalador automático (por ejemplo si ya estaba instalada o se cerró antes), usa el menú <b>⋮ → Transmitir, guardar y compartir → Instalar página como app…</b> (en ventana normal, no incógnito).';
-
-      const hint = document.getElementById('installHint');
-      if (hint) {
-        hint.innerHTML = hintText;
-        hint.style.display = 'block';
-      }
-      if (!document.getElementById('dataModal').classList.contains('open')) {
-        openDataModal();
-      }
-    }
-
-    function registerServiceWorker() {
-      if (!('serviceWorker' in navigator)) return;
-      const isSecureLocal = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      if (!isSecureLocal) return;
-
-      const hadController = Boolean(navigator.serviceWorker.controller);
-      let refreshNotified = false;
-
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!hadController || refreshNotified) return;
-        refreshNotified = true;
-        const banner = document.getElementById('swUpdateBanner');
-        if (banner) banner.classList.add('show');
-      });
-
-      window.addEventListener('load', async () => {
-        try {
-          const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-          reg.addEventListener('updatefound', () => {
-            const worker = reg.installing;
-            if (!worker) return;
-            worker.addEventListener('statechange', () => {
-              if (worker.state === 'installed' && !hadController) {
-                toast('App lista para funcionar sin conexión ✓');
-              }
-            });
-          });
-        } catch (err) {
-          console.warn('No se pudo registrar el Service Worker:', err);
-        }
-      });
-    }
-
-    async function requestPersistentStorage() {
-      try {
-        if (navigator.storage && navigator.storage.persist) {
-          await navigator.storage.persist();
-        }
-      } catch (_) {}
-    }
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const d = e.target.result;
-          if (!d.objectStoreNames.contains('garments')) d.createObjectStore('garments', { keyPath: 'id' });
-          if (!d.objectStoreNames.contains('favorites')) d.createObjectStore('favorites', { keyPath: 'id' });
-          if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'key' });
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function dbGetAll(store) {
-      return new Promise((res, rej) => {
-        const tx = db.transaction(store, 'readonly');
-        const req = tx.objectStore(store).getAll();
-        req.onsuccess = () => res(req.result || []);
-        req.onerror = () => rej(req.error);
-      });
-    }
-    function dbPut(store, obj) {
-      return new Promise((res, rej) => {
-        const tx = db.transaction(store, 'readwrite');
-        tx.objectStore(store).put(obj);
-        tx.oncomplete = () => res();
-        tx.onerror = () => rej(tx.error);
-      });
-    }
-    function dbDelete(store, key) {
-      return new Promise((res, rej) => {
-        const tx = db.transaction(store, 'readwrite');
-        tx.objectStore(store).delete(key);
-        tx.oncomplete = () => res();
-        tx.onerror = () => rej(tx.error);
-      });
-    }
-    function dbClear(store) {
-      return new Promise((res, rej) => {
-        const tx = db.transaction(store, 'readwrite');
-        tx.objectStore(store).clear();
-        tx.oncomplete = () => res();
-        tx.onerror = () => rej(tx.error);
-      });
-    }
-
-    async function init() {
-      db = await openDB();
-      garments = (await dbGetAll('garments')).map(g => ({
-        inLaundry: false,
-        wearCount: 0,
-        lastWorn: null,
-        ...g
-      }));
-      favorites = await dbGetAll('favorites');
-      const metas = await dbGetAll('meta');
-      const getMeta = (k, def) => {
-        const found = metas.find(m => m.key === k);
-        return found ? found.value : def;
-      };
-      activeSuitcase = getMeta('suitcase', null);
-      weeklyPlan = getMeta('weeklyPlan', {});
-      wearHistory = getMeta('wearHistory', []);
-      document.getElementById('geminiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
-      updateAiButtonVisibility();
-      initConnectivityStatus();
-      requestPersistentStorage();
-      renderAll();
-    }
-
-    function updateAiButtonVisibility() {
-      const hasKey = Boolean(localStorage.getItem('gemini_api_key'));
-      document.getElementById('btnAiTag').style.display = hasKey ? 'inline-flex' : 'none';
-    }
-
-    function switchTab(name) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + name).classList.add('active');
-      document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add('active');
-      if (name === 'colors') renderColorPalettes();
-      if (name === 'suitcase') renderSuitcase();
-      if (name === 'week') renderWeek();
-      if (name === 'outfit') { renderFavorites(); renderHistory(); }
-    }
-
-    function switchOutfitSub(sub) {
-      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
-      document.getElementById('outfit-sub-today').style.display = sub === 'today' ? 'block' : 'none';
-      document.getElementById('outfit-sub-favs').style.display = sub === 'favs' ? 'block' : 'none';
-      document.getElementById('outfit-sub-history').style.display = sub === 'history' ? 'block' : 'none';
-      if (sub === 'favs') renderFavorites();
-      if (sub === 'history') renderHistory();
-    }
-
-    function renderAll() {
-      const laundryCount = garments.filter(g => g.inLaundry).length;
-      const cleanText = laundryCount > 0 ? ` · ${laundryCount} en lavado` : ' · 100% Local';
-      document.getElementById('countSubtitle').textContent = `${garments.length} prenda${garments.length === 1 ? '' : 's'}${cleanText}`;
-      renderCategoryPills();
-      renderCloset();
-      renderFavorites();
-      renderHistory();
-      renderWeek();
-      renderColorPalettes();
-      renderSuitcase();
-    }
-
-    function renderCategoryPills() {
-      const wrap = document.getElementById('categoryPills');
-      wrap.innerHTML = CATEGORIES.map(c => {
-        let count = 0;
-        if (c === 'Todas') count = garments.length;
-        else if (c === 'En lavado') count = garments.filter(g => g.inLaundry).length;
-        else count = garments.filter(g => g.category === c).length;
-        const label = c === 'En lavado' ? `🧺 En lavado (${count})` : `${c} (${count})`;
-        const extraClass = c === 'En lavado' ? 'laundry-pill' : '';
-        return `<button class="pill ${extraClass} ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${label}</button>`;
-      }).join('');
-    }
-    function setCategory(c) { activeCategory = c; renderCategoryPills(); renderCloset(); }
-
-    function renderCloset() {
-      const wrap = document.getElementById('closetContainer');
-      const banner = document.getElementById('laundryBanner');
-      const laundryItems = garments.filter(g => g.inLaundry);
-
-      if (activeCategory === 'En lavado' && laundryItems.length > 0) {
-        banner.innerHTML = `
-          <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--laundry-bg);border-color:#C5DCF0">
-            <span style="font-size:13px;color:var(--laundry)"><b>${laundryItems.length}</b> prenda${laundryItems.length === 1 ? '' : 's'} en lavado (excluidas de outfits)</span>
-            <button class="btn btn-laundry btn-sm" style="background:#fff" onclick="markAllClean()">✓ Todo limpio</button>
-          </div>`;
-      } else {
-        banner.innerHTML = '';
-      }
-
-      let list = garments;
-      if (activeCategory === 'En lavado') list = laundryItems;
-      else if (activeCategory !== 'Todas') list = garments.filter(g => g.category === activeCategory);
-
-      if (garments.length === 0) {
-        wrap.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size:38px">🧥</div>
-            <h3>Tu armario está vacío</h3>
-            <p>Sube fotos de tu ropa o carga un armario de ejemplo para probar outfits, semana, colores y maletas.</p>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-              <button class="btn btn-primary" onclick="openAddModal()">+ Agregar mi primera prenda</button>
-              <button class="btn btn-soft" onclick="loadSampleWardrobe()">Cargar armario de ejemplo</button>
-            </div>
-          </div>`;
-        return;
-      }
-      if (list.length === 0) {
-        const msg = activeCategory === 'En lavado' ? '¡Genial! No tienes prendas en la lavadora.' : `No tienes prendas en <b>${activeCategory}</b> todavía.`;
-        wrap.innerHTML = `<div class="empty-state"><p style="margin:0">${msg}</p></div>`;
-        return;
-      }
-      wrap.innerHTML = `<div class="grid">${list.map(g => `
-        <article class="item-card ${g.inLaundry ? 'in-laundry' : ''}">
-          <div class="item-img-wrap">
-            <img src="${g.image}" alt="${escapeHtml(g.name)}" loading="lazy" />
-            <span class="color-dot" style="background:${g.colorHex}" title="${escapeHtml(g.colorName)}"></span>
-            ${g.inLaundry ? '<span class="laundry-badge">🧺 Lavado</span>' : ''}
-            <div class="card-actions">
-              <button class="icon-btn ${g.inLaundry ? 'active-laundry' : ''}" onclick="toggleLaundry('${g.id}')" title="${g.inLaundry ? 'Marcar limpia' : 'Enviar a lavado'}">🧺</button>
-              <button class="icon-btn" onclick="openEditModal('${g.id}')" title="Editar prenda">✎</button>
-              <button class="icon-btn danger" onclick="deleteGarment('${g.id}')" title="Eliminar">✕</button>
-            </div>
-          </div>
-          <div class="item-body">
-            <p class="item-name">${escapeHtml(g.name)}</p>
-            <div class="item-meta">
-              <span class="tag">${escapeHtml(g.category)}</span>
-              <span class="tag">${escapeHtml(g.style)}</span>
-              <span class="wear-pill" title="Veces usada">${g.wearCount || 0}×</span>
-            </div>
-          </div>
-        </article>`).join('')}</div>`;
-    }
-
-    async function toggleLaundry(id) {
-      const g = garments.find(x => x.id === id);
-      if (!g) return;
-      g.inLaundry = !g.inLaundry;
-      await dbPut('garments', g);
-      renderAll();
-      toast(g.inLaundry ? `"${g.name}" enviada a lavado` : `"${g.name}" marcada como limpia`);
-    }
-
-    async function markAllClean() {
-      for (const g of garments) {
-        if (g.inLaundry) {
-          g.inLaundry = false;
-          await dbPut('garments', g);
-        }
-      }
-      renderAll();
-      toast('Todas las prendas están limpias');
-    }
-
-    async function deleteGarment(id) {
-      if (!confirm('¿Eliminar esta prenda de tu armario?')) return;
-      await dbDelete('garments', id);
-      garments = garments.filter(g => g.id !== id);
-      renderAll();
-      toast('Prenda eliminada');
-    }
-
-    // --- AGREGAR / EDITAR PRENDA ---
-    function openAddModal() {
-      editingGarmentId = null;
-      pendingPhotoBase64 = '';
-      document.getElementById('addModalTitle').textContent = 'Agregar prenda';
-      document.getElementById('btnSaveGarment').textContent = 'Guardar en mi armario';
-      document.getElementById('photoPreview').innerHTML = '<span style="color:var(--muted);font-size:13px">Toma una foto o elige de tu galería</span>';
-      document.getElementById('itemPhotoInput').value = '';
-      document.getElementById('itemName').value = '';
-      document.getElementById('itemCategory').value = 'Superior';
-      document.getElementById('itemStyle').value = 'Smart Casual';
-      document.getElementById('itemColorName').value = 'Azul marino';
-      document.getElementById('itemColorHex').value = '#1F324D';
-      document.getElementById('itemInLaundry').checked = false;
-      document.getElementById('addModal').classList.add('open');
-    }
-
-    function openEditModal(id) {
-      const g = garments.find(x => x.id === id);
-      if (!g) return;
-      editingGarmentId = id;
-      pendingPhotoBase64 = g.image || '';
-      document.getElementById('addModalTitle').textContent = 'Editar prenda';
-      document.getElementById('btnSaveGarment').textContent = 'Guardar cambios';
-      document.getElementById('photoPreview').innerHTML = g.image
-        ? `<img src="${g.image}" alt="Vista previa" />`
-        : '<span style="color:var(--muted);font-size:13px">Sin foto</span>';
-      document.getElementById('itemPhotoInput').value = '';
-      document.getElementById('itemName').value = g.name;
-      document.getElementById('itemCategory').value = g.category;
-      document.getElementById('itemStyle').value = g.style;
-      document.getElementById('itemColorName').value = g.colorName || 'Otro';
-      document.getElementById('itemColorHex').value = g.colorHex || '#1F324D';
-      document.getElementById('itemInLaundry').checked = Boolean(g.inLaundry);
-      document.getElementById('addModal').classList.add('open');
-    }
-
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function syncColorHex() {
-      const sel = document.getElementById('itemColorName');
-      const hex = sel.options[sel.selectedIndex].dataset.hex;
-      if (hex) document.getElementById('itemColorHex').value = hex;
-    }
-
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 640;
-          let w = img.width, h = img.height;
-          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          pendingPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
-          document.getElementById('photoPreview').innerHTML = `<img src="${pendingPhotoBase64}" alt="Vista previa" />`;
-          detectDominantColor(ctx, w, h);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function detectDominantColor(ctx, w, h) {
-      const x0 = Math.floor(w * 0.25), y0 = Math.floor(h * 0.25);
-      const sw = Math.max(1, Math.floor(w * 0.5)), sh = Math.max(1, Math.floor(h * 0.5));
-      const data = ctx.getImageData(x0, y0, sw, sh).data;
-      let r = 0, g = 0, b = 0, c = 0;
-      for (let i = 0; i < data.length; i += 16) {
-        r += data[i]; g += data[i+1]; b += data[i+2]; c++;
-      }
-      if (!c) return;
-      r = Math.round(r/c); g = Math.round(g/c); b = Math.round(b/c);
-      const hex = '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
-      document.getElementById('itemColorHex').value = hex;
-      document.getElementById('itemColorName').value = matchColorName(r, g, b);
-    }
-
-    function matchColorName(r, g, b) {
-      const refs = [
-        ['Blanco', 240, 240, 236], ['Negro', 30, 30, 30], ['Gris', 135, 138, 142],
-        ['Azul marino', 31, 50, 77], ['Celeste', 143, 180, 217], ['Beige', 215, 199, 178],
-        ['Café', 110, 75, 50], ['Verde oliva', 89, 102, 73], ['Burdeo', 109, 40, 50]
-      ];
-      let best = 'Otro', bestD = Infinity;
-      for (const [name, rr, gg, bb] of refs) {
-        const d = (r-rr)**2 + (g-gg)**2 + (b-bb)**2;
-        if (d < bestD) { bestD = d; best = name; }
-      }
-      return best;
-    }
-
-    async function saveGarment() {
-      const name = document.getElementById('itemName').value.trim();
-      const category = document.getElementById('itemCategory').value;
-      const style = document.getElementById('itemStyle').value;
-      const colorName = document.getElementById('itemColorName').value;
-      const colorHex = document.getElementById('itemColorHex').value;
-      const inLaundry = document.getElementById('itemInLaundry').checked;
-      if (!name) { toast('Escribe un nombre para la prenda'); return; }
-
-      if (editingGarmentId) {
-        const existing = garments.find(g => g.id === editingGarmentId);
-        if (!existing) return;
-        const isSvgPlaceholder = (existing.image || '').startsWith('data:image/svg+xml');
-        const newImg = pendingPhotoBase64 && pendingPhotoBase64 !== existing.image
-          ? pendingPhotoBase64
-          : (isSvgPlaceholder ? makeSvgGarment(category, colorHex) : existing.image);
-        Object.assign(existing, { name, category, style, colorName, colorHex, inLaundry, image: newImg });
-        await dbPut('garments', existing);
-        closeModal('addModal');
-        renderAll();
-        toast('Cambios guardados');
-      } else {
-        const image = pendingPhotoBase64 || makeSvgGarment(category, colorHex);
-        const item = {
-          id: 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-          name, category, style, colorName, colorHex, inLaundry,
-          wearCount: 0, lastWorn: null, image, createdAt: Date.now()
-        };
-        await dbPut('garments', item);
-        garments.unshift(item);
-        closeModal('addModal');
-        renderAll();
-        toast('Prenda guardada localmente');
-      }
-    }
-
-    // --- CLIMA REAL AUTOMÁTICO (OPEN-METEO, SIN API KEY) ---
-    function describeWmo(code) {
-      if (code === 0) return ['☀️', 'Despejado'];
-      if (code <= 3) return ['⛅', 'Parcialmente nublado'];
-      if (code <= 48) return ['🌫️', 'Neblina'];
-      if (code <= 67) return ['🌧️', 'Lluvia'];
-      if (code <= 77) return ['❄️', 'Nieve'];
-      if (code <= 82) return ['🌦️', 'Chubascos'];
-      return ['⛈️', 'Tormenta'];
-    }
-
-    function detectWeather() {
-      if (!navigator.onLine) {
-        toast('Sin conexión: selecciona el clima manualmente');
-        return;
-      }
-      if (!navigator.geolocation) {
-        toast('Tu navegador no soporta geolocalización');
-        return;
-      }
-      const btn = document.getElementById('btnWeather');
-      btn.disabled = true;
-      btn.textContent = 'Buscando...';
-
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        try {
-          const { latitude, longitude } = pos.coords;
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude.toFixed(4)}&longitude=${longitude.toFixed(4)}&current=temperature_2m,weather_code&timezone=auto`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          const temp = Math.round(data.current.temperature_2m);
-          const code = data.current.weather_code;
-          const [emoji, desc] = describeWmo(code);
-          const isRain = code >= 51;
-
-          let bucket = 'Templado';
-          if (temp <= 10 || isRain) bucket = 'Frío';
-          else if (temp <= 16) bucket = 'Fresco';
-          else if (temp >= 23) bucket = 'Caluroso';
-
-          detectedWeatherMeta = { temp, desc, bucket };
-          document.getElementById('weatherEmoji').textContent = emoji;
-          document.getElementById('weatherTitle').textContent = `${temp}°C · ${desc}`;
-          document.getElementById('weatherDesc').textContent = `Clima ajustado a "${bucket}" automáticamente`;
-          document.getElementById('selWeather').value = bucket;
-          toast(`Clima detectado: ${temp}°C (${bucket})`);
-        } catch (e) {
-          toast('No se pudo consultar el clima');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '🔄 Actualizar';
-        }
-      }, () => {
-        btn.disabled = false;
-        btn.textContent = '📍 Detectar';
-        toast('Permiso de ubicación denegado');
-      }, { timeout: 10000 });
-    }
-
-    // --- MOTOR DE OUTFITS (RESPETA LAVADO + CLIMA REAL + GEMINI OPCIONAL) ---
-    function colorGroup(name) {
-      if (['Blanco','Negro','Gris'].includes(name)) return 'neutro';
-      if (['Beige','Café','Verde oliva'].includes(name)) return 'tierra';
-      if (['Azul marino','Celeste'].includes(name)) return 'azul';
-      return 'acento';
-    }
-
-    async function generateOutfit() {
-      const cleanPool = garments.filter(g => !g.inLaundry);
-      if (cleanPool.length < 2) {
-        toast('Necesitas al menos 2 prendas limpias para armar un outfit');
-        return;
-      }
-      const occasion = document.getElementById('selOccasion').value;
-      const weather = document.getElementById('selWeather').value;
-      const btn = document.getElementById('btnGenerateOutfit');
-      btn.disabled = true;
-      btn.textContent = 'Armando combinación...';
-
-      let chosen = null;
-      let note = '';
-
-      const apiKey = localStorage.getItem('gemini_api_key');
-      if (apiKey && navigator.onLine) {
-        try {
-          const res = await askGeminiForOutfit(apiKey, cleanPool, occasion, weather);
-          if (res && res.ids.length >= 2) {
-            chosen = res.ids.map(id => cleanPool.find(g => g.id === id)).filter(Boolean);
-            note = res.note;
-          }
-        } catch (err) {
-          console.warn('Fallback offline:', err);
-        }
-      }
-
-      if (!chosen || chosen.length < 2) {
-        const local = pickLocalOutfit(cleanPool, occasion, weather);
-        chosen = local.items;
-        note = local.note;
-      }
-
-      btn.disabled = false;
-      btn.textContent = '✨ Generar otro outfit';
-      renderOutfitResult(chosen, note, occasion, weather);
-    }
-
-    function pickLocalOutfit(pool, occasion, weather, excludeIds = new Set()) {
-      const scoreStyle = (g) => {
-        if (occasion === 'Oficina') return g.style === 'Formal' ? 3 : g.style === 'Smart Casual' ? 2 : 0;
-        if (occasion === 'Smart Casual') return g.style === 'Smart Casual' ? 3 : (g.style === 'Formal' || g.style === 'Casual') ? 2 : 0;
-        if (occasion === 'Salida') return (g.style === 'Smart Casual' || g.style === 'Formal') ? 3 : 1;
-        if (occasion === 'Deportivo') return g.style === 'Deportivo' ? 3 : g.style === 'Casual' ? 2 : 0;
-        return g.style === 'Casual' ? 3 : g.style === 'Smart Casual' ? 2 : 1;
-      };
-      const pick = (cat, baseGroup) => {
-        let candidates = pool.filter(g => g.category === cat && !excludeIds.has(g.id));
-        if (!candidates.length) candidates = pool.filter(g => g.category === cat);
-        if (!candidates.length) return null;
-        const ranked = candidates.map(g => {
-          let s = scoreStyle(g) + Math.random() * 1.6;
-          if (baseGroup) {
-            const grp = colorGroup(g.colorName);
-            if (grp === 'neutro' || grp === baseGroup) s += 1.5;
-            if ((baseGroup === 'azul' && grp === 'tierra') || (baseGroup === 'tierra' && grp === 'azul')) s += 1.2;
-          }
-          return { g, s };
-        }).sort((a,b) => b.s - a.s);
-        return ranked[0].g;
-      };
-
-      const top = pick('Superior');
-      const baseGrp = top ? colorGroup(top.colorName) : 'neutro';
-      const bottom = pick('Inferior', baseGrp);
-      const shoes = pick('Calzado', baseGrp);
-      const needsLayer = (weather === 'Fresco' || weather === 'Frío' || occasion === 'Oficina' || occasion === 'Salida');
-      const layer = needsLayer ? pick('Abrigo', baseGrp) : null;
-      const acc = pick('Accesorio', baseGrp);
-
-      const items = [top, bottom, layer, shoes, acc].filter(Boolean);
-      const colors = [...new Set(items.map(i => i.colorName))].join(', ');
-      const tempTxt = detectedWeatherMeta ? ` (${detectedWeatherMeta.temp}°C)` : '';
-      const note = `Combinación pensada para ${occasion.toLowerCase()} con clima ${weather.toLowerCase()}${tempTxt}. Armoniza ${colors}${layer ? ' con una tercera capa estructurada' : ' manteniendo frescura'}.`;
-      return { items, note };
-    }
-
-    let lastGeneratedOutfit = null;
-    function renderOutfitResult(items, note, occasion, weather) {
-      lastGeneratedOutfit = { id: 'fav_' + Date.now(), occasion, weather, note, itemIds: items.map(i => i.id), createdAt: Date.now() };
-      const wrap = document.getElementById('outfitResult');
-      wrap.innerHTML = `
-        <div class="card">
-          <div class="section-head" style="margin-bottom:8px">
-            <h3 style="margin:0;font-size:16px">${occasion} · ${weather}</h3>
-            <div style="display:flex;gap:6px">
-              <button class="btn btn-success btn-sm" onclick="logCurrentOutfitWorn()">✓ Lo usé hoy</button>
-              <button class="btn btn-accent btn-sm" onclick="saveCurrentFavorite()">♥ Favorito</button>
-            </div>
-          </div>
-          <div class="outfit-grid">
-            ${items.map(g => `
-              <div class="item-card">
-                <div class="item-img-wrap">
-                  <img src="${g.image}" alt="${escapeHtml(g.name)}" />
-                  <span class="color-dot" style="background:${g.colorHex}"></span>
-                </div>
-                <div class="item-body">
-                  <p class="item-name">${escapeHtml(g.name)}</p>
-                  <div class="item-meta"><span class="tag">${escapeHtml(g.category)}</span></div>
-                </div>
-              </div>`).join('')}
-          </div>
-          <div class="stylist-note"><b>Nota del estilista:</b> ${escapeHtml(note)}</div>
-        </div>`;
-    }
-
-    async function saveCurrentFavorite() {
-      if (!lastGeneratedOutfit) return;
-      await dbPut('favorites', lastGeneratedOutfit);
-      favorites.unshift({ ...lastGeneratedOutfit });
-      renderFavorites();
-      toast('Outfit guardado en favoritos');
-    }
-
-    async function logCurrentOutfitWorn() {
-      if (!lastGeneratedOutfit) return;
-      await recordWornOutfit(lastGeneratedOutfit.itemIds, lastGeneratedOutfit.occasion, lastGeneratedOutfit.note);
-    }
-
-    async function recordWornOutfit(itemIds, occasion = 'Diario', note = '') {
-      const validIds = (itemIds || []).filter(id => garments.some(g => g.id === id));
-      if (!validIds.length) { toast('No hay prendas válidas para registrar'); return; }
-      const today = new Date().toISOString().slice(0, 10);
-      const entry = {
-        id: 'wear_' + Date.now(),
-        date: today,
-        occasion,
-        note,
-        itemIds: validIds
-      };
-      wearHistory.unshift(entry);
-      await dbPut('meta', { key: 'wearHistory', value: wearHistory });
-
-      for (const id of validIds) {
-        const g = garments.find(x => x.id === id);
-        if (g) {
-          g.wearCount = (g.wearCount || 0) + 1;
-          g.lastWorn = today;
-          await dbPut('garments', g);
-        }
-      }
-      renderAll();
-      toast('Registrado en tu historial de uso ✓');
-    }
-
-    function renderFavorites() {
-      const wrap = document.getElementById('favoritesContainer');
-      if (!favorites.length) {
-        wrap.innerHTML = `<div class="empty-state"><p style="margin:0">Aún no has guardado outfits favoritos.</p></div>`;
-        return;
-      }
-      wrap.innerHTML = favorites.map(f => {
-        const items = f.itemIds.map(id => garments.find(g => g.id === id)).filter(Boolean);
-        return `
-          <div class="card">
-            <div class="section-head" style="margin-bottom:8px">
-              <strong style="font-size:14px">${escapeHtml(f.occasion)} · ${escapeHtml(f.weather)}</strong>
-              <div style="display:flex;gap:6px">
-                <button class="btn btn-success btn-sm" onclick="wearFavorite('${f.id}')">✓ Usar hoy</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteFavorite('${f.id}')">✕</button>
-              </div>
-            </div>
-            <div class="thumb-strip">
-              ${items.map(g => `<div class="thumb-item"><img src="${g.image}" /><span>${escapeHtml(g.name)}</span></div>`).join('')}
-            </div>
-            <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">${escapeHtml(f.note)}</p>
-          </div>`;
-      }).join('');
-    }
-
-    async function wearFavorite(id) {
-      const f = favorites.find(x => x.id === id);
-      if (!f) return;
-      await recordWornOutfit(f.itemIds, f.occasion, f.note);
-    }
-
-    async function deleteFavorite(id) {
-      await dbDelete('favorites', id);
-      favorites = favorites.filter(f => f.id !== id);
-      renderFavorites();
-    }
-
-    // --- HISTORIAL DE USO Y ESTADÍSTICAS ---
-    function renderHistory() {
-      const statsWrap = document.getElementById('historyStatsContainer');
-      const logWrap = document.getElementById('historyLogContainer');
-
-      if (!garments.length) {
-        statsWrap.innerHTML = `<div class="empty-state"><p style="margin:0">Agrega prendas y registra tus tenidas para ver estadísticas de uso.</p></div>`;
-        logWrap.innerHTML = '';
-        return;
-      }
-
-      const mostUsed = [...garments].filter(g => (g.wearCount || 0) > 0).sort((a,b) => (b.wearCount||0) - (a.wearCount||0)).slice(0, 5);
-      const forgotten = [...garments].sort((a,b) => (a.wearCount||0) - (b.wearCount||0)).slice(0, 5);
-
-      statsWrap.innerHTML = `
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:15.5px">🔥 Más usadas</h3>
-          ${mostUsed.length ? mostUsed.map(g => `
-            <div class="stat-row">
-              <img src="${g.image}" />
-              <div class="stat-main">
-                <div class="stat-title">${escapeHtml(g.name)}</div>
-                <div class="stat-sub">Último uso: ${g.lastWorn || 'Nunca'}</div>
-              </div>
-              <span class="stat-badge">${g.wearCount}×</span>
-            </div>`).join('') : '<p style="margin:0;font-size:13px;color:var(--muted)">Aún no has marcado ningún outfit como usado.</p>'}
-        </div>
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:15.5px">💤 Menos usadas / Sin estrenar</h3>
-          ${forgotten.map(g => `
-            <div class="stat-row">
-              <img src="${g.image}" />
-              <div class="stat-main">
-                <div class="stat-title">${escapeHtml(g.name)}</div>
-                <div class="stat-sub">${g.lastWorn ? 'Último uso: ' + g.lastWorn : 'Nunca registrada'}</div>
-              </div>
-              <span class="stat-badge">${g.wearCount || 0}×</span>
-            </div>`).join('')}
-        </div>`;
-
-      if (!wearHistory.length) {
-        logWrap.innerHTML = `<div class="card" style="color:var(--muted);font-size:13px">Cuando presiones <b>"✓ Lo usé hoy"</b> en un outfit, aparecerá aquí tu historial por fecha.</div>`;
-        return;
-      }
-
-      logWrap.innerHTML = `
-        <div class="section-head" style="margin-top:6px"><h2 style="font-size:16.5px">Registro por fecha (${wearHistory.length})</h2></div>
-        ${wearHistory.map(h => {
-          const items = h.itemIds.map(id => garments.find(g => g.id === id)).filter(Boolean);
-          return `
-            <div class="card">
-              <div class="section-head" style="margin-bottom:8px">
-                <strong style="font-size:13.5px">📆 ${escapeHtml(h.date)} · ${escapeHtml(h.occasion)}</strong>
-                <button class="btn btn-danger btn-sm" onclick="deleteHistoryEntry('${h.id}')">✕</button>
-              </div>
-              <div class="thumb-strip">
-                ${items.map(g => `<div class="thumb-item"><img src="${g.image}" /><span>${escapeHtml(g.name)}</span></div>`).join('')}
-              </div>
-            </div>`;
-        }).join('')}`;
-    }
-
-    async function deleteHistoryEntry(id) {
-      wearHistory = wearHistory.filter(h => h.id !== id);
-      await dbPut('meta', { key: 'wearHistory', value: wearHistory });
-      renderHistory();
-      toast('Registro eliminado');
-    }
-
-    // --- PLANIFICADOR SEMANAL ---
-    function renderWeek() {
-      const wrap = document.getElementById('weekContainer');
-      wrap.innerHTML = WEEK_DAYS.map(day => {
-        const plan = weeklyPlan[day.key];
-        const items = plan ? plan.itemIds.map(id => garments.find(g => g.id === id)).filter(Boolean) : [];
-        return `
-          <div class="card">
-            <div class="section-head" style="margin-bottom:8px">
-              <div>
-                <strong style="font-size:15px">${day.label}</strong>
-                <small style="display:block;color:var(--muted);font-size:11.5px">${plan ? escapeHtml(plan.occasion) : 'Sin outfit asignado'}</small>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn btn-soft btn-sm" onclick="generateForDay('${day.key}')">✨ Generar</button>
-                <button class="btn btn-outline btn-sm" onclick="openPickFav('${day.key}')">♥ Favorito</button>
-                ${plan ? `<button class="btn btn-success btn-sm" onclick="wearDayPlan('${day.key}')">✓ Usado</button>` : ''}
-                ${plan ? `<button class="btn btn-danger btn-sm" onclick="clearDayPlan('${day.key}')">✕</button>` : ''}
-              </div>
-            </div>
-            ${items.length ? `
-              <div class="thumb-strip">
-                ${items.map(g => `<div class="thumb-item"><img src="${g.image}" /><span>${escapeHtml(g.name)}</span></div>`).join('')}
-              </div>` : `<p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">Toca "Generar" o elige uno de tus favoritos.</p>`}
-          </div>`;
-      }).join('');
-    }
-
-    async function generateForDay(dayKey) {
-      const cleanPool = garments.filter(g => !g.inLaundry);
-      if (cleanPool.length < 2) { toast('Necesitas al menos 2 prendas limpias'); return; }
-      const dayDef = WEEK_DAYS.find(d => d.key === dayKey);
-      const usedTopsBottoms = new Set();
-      for (const [k, p] of Object.entries(weeklyPlan)) {
-        if (k === dayKey || !p) continue;
-        for (const id of p.itemIds) {
-          const g = garments.find(x => x.id === id);
-          if (g && (g.category === 'Superior' || g.category === 'Inferior')) usedTopsBottoms.add(id);
-        }
-      }
-      const weather = document.getElementById('selWeather').value;
-      const local = pickLocalOutfit(cleanPool, dayDef.defaultOccasion, weather, usedTopsBottoms);
-      weeklyPlan[dayKey] = {
-        occasion: dayDef.defaultOccasion,
-        itemIds: local.items.map(i => i.id),
-        note: local.note
-      };
-      await dbPut('meta', { key: 'weeklyPlan', value: weeklyPlan });
-      renderWeek();
-      toast(`Outfit asignado para ${dayDef.label}`);
-    }
-
-    async function autoPlanWeek(includeWeekend) {
-      const cleanPool = garments.filter(g => !g.inLaundry);
-      if (cleanPool.length < 2) { toast('Necesitas al menos 2 prendas limpias'); return; }
-      const days = includeWeekend ? WEEK_DAYS : WEEK_DAYS.slice(0, 5);
-      const weather = document.getElementById('selWeather').value;
-      const usedTops = new Set();
-      for (const d of days) {
-        const local = pickLocalOutfit(cleanPool, d.defaultOccasion, weather, usedTops);
-        local.items.forEach(i => { if (i.category === 'Superior') usedTops.add(i.id); });
-        weeklyPlan[d.key] = {
-          occasion: d.defaultOccasion,
-          itemIds: local.items.map(i => i.id),
-          note: local.note
-        };
-      }
-      await dbPut('meta', { key: 'weeklyPlan', value: weeklyPlan });
-      renderWeek();
-      toast(includeWeekend ? 'Semana completa planificada' : 'Lunes a viernes planificados');
-    }
-
-    function openPickFav(dayKey) {
-      if (!favorites.length) { toast('Primero guarda al menos un outfit en Favoritos'); return; }
-      pickingForDay = dayKey;
-      const dayDef = WEEK_DAYS.find(d => d.key === dayKey);
-      document.getElementById('pickFavTitle').textContent = `Elegir para ${dayDef.label}`;
-      document.getElementById('pickFavList').innerHTML = favorites.map(f => {
-        const items = f.itemIds.map(id => garments.find(g => g.id === id)).filter(Boolean);
-        return `
-          <div class="card" style="padding:12px;margin-bottom:10px;cursor:pointer" onclick="assignFavToDay('${f.id}')">
-            <strong style="font-size:13.5px;display:block;margin-bottom:6px">${escapeHtml(f.occasion)} · ${escapeHtml(f.weather)}</strong>
-            <div class="thumb-strip">
-              ${items.map(g => `<div class="thumb-item"><img src="${g.image}" /><span>${escapeHtml(g.name)}</span></div>`).join('')}
-            </div>
-          </div>`;
-      }).join('');
-      document.getElementById('pickFavModal').classList.add('open');
-    }
-
-    async function assignFavToDay(favId) {
-      const f = favorites.find(x => x.id === favId);
-      if (!f || !pickingForDay) return;
-      weeklyPlan[pickingForDay] = { occasion: f.occasion, itemIds: f.itemIds, note: f.note };
-      await dbPut('meta', { key: 'weeklyPlan', value: weeklyPlan });
-      closeModal('pickFavModal');
-      renderWeek();
-      toast('Favorito asignado al día');
-    }
-
-    async function wearDayPlan(dayKey) {
-      const p = weeklyPlan[dayKey];
-      if (!p) return;
-      await recordWornOutfit(p.itemIds, p.occasion, p.note);
-    }
-
-    async function clearDayPlan(dayKey) {
-      delete weeklyPlan[dayKey];
-      await dbPut('meta', { key: 'weeklyPlan', value: weeklyPlan });
-      renderWeek();
-    }
-
-    async function clearWeeklyPlan() {
-      if (!confirm('¿Vaciar todo el planificador semanal?')) return;
-      weeklyPlan = {};
-      await dbPut('meta', { key: 'weeklyPlan', value: weeklyPlan });
-      renderWeek();
-      toast('Plan semanal limpiado');
-    }
-
-    // --- POR COLORES ---
-    function renderColorPalettes() {
-      const wrap = document.getElementById('palettesContainer');
-      if (garments.length < 2) {
-        wrap.innerHTML = `<div class="empty-state"><p style="margin:0">Agrega prendas a tu armario para ver tus paletas cromáticas.</p></div>`;
-        return;
-      }
-      const defs = [
-        {
-          title: 'Azul Marino & Neutros',
-          desc: 'Combinación atemporal de alto contraste limpio. Ideal para oficina y smart casual.',
-          match: g => ['Azul marino','Celeste','Blanco','Gris'].includes(g.colorName)
-        },
-        {
-          title: 'Tierra & Caramelo',
-          desc: 'Tonos cálidos y orgánicos que transmiten cercanía y sofisticación relajada.',
-          match: g => ['Beige','Café','Verde oliva','Blanco'].includes(g.colorName)
-        },
-        {
-          title: 'Monocromático & Sobrio',
-          desc: 'Escala acromática pulida y moderna, fácil de combinar sin fallos.',
-          match: g => ['Negro','Gris','Blanco'].includes(g.colorName)
-        },
-        {
-          title: 'Contraste con Acento',
-          desc: 'Base neutra o azul acompañada de un punto focal de color con carácter.',
-          match: g => ['Burdeo','Otro','Azul marino','Negro','Beige'].includes(g.colorName)
-        }
-      ];
-      const blocks = defs.map(d => ({ ...d, items: garments.filter(d.match) })).filter(d => d.items.length >= 2);
-      if (!blocks.length) {
-        wrap.innerHTML = `<div class="card"><p style="margin:0;font-size:13.5px">Agrega un par de prendas neutras o de tonos combinables para generar paletas completas.</p></div>`;
-        return;
-      }
-      wrap.innerHTML = blocks.map(b => {
-        const swatches = [...new Set(b.items.map(i => i.colorHex))].slice(0, 6);
-        return `
-          <div class="card">
-            <h3 style="margin:0 0 4px;font-size:16px">${b.title}</h3>
-            <p style="margin:0;font-size:13px;color:var(--muted)">${b.desc}</p>
-            <div class="palette-swatches">${swatches.map(hex => `<span class="swatch" style="background:${hex}"></span>`).join('')}</div>
-            <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">
-              ${b.items.map(g => `
-                <div style="min-width:100px;max-width:100px">
-                  <img src="${g.image}" style="width:100px;height:100px;border-radius:10px;object-fit:cover;border:1px solid var(--border)" />
-                  <div style="font-size:11px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(g.name)}</div>
-                </div>`).join('')}
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    // --- MALETA ---
-    async function generateSuitcase() {
-      const cleanPool = garments.filter(g => !g.inLaundry);
-      if (!cleanPool.length) { toast('Primero agrega prendas limpias a tu armario'); return; }
-      const dest = document.getElementById('tripDest').value.trim() || 'Tu destino';
-      const days = Math.max(1, Math.min(30, parseInt(document.getElementById('tripDays').value || '4', 10)));
-      const type = document.getElementById('tripType').value;
-
-      const topsNeeded = Math.min(days, 6);
-      const bottomsNeeded = Math.max(2, Math.ceil(days / 2.5));
-      const layersNeeded = type === 'Playa' ? 1 : 2;
-
-      const pickN = (cat, n) => cleanPool.filter(g => g.category === cat).slice(0, n);
-      const selected = [
-        ...pickN('Superior', topsNeeded),
-        ...pickN('Inferior', bottomsNeeded),
-        ...pickN('Abrigo', layersNeeded),
-        ...pickN('Calzado', 2),
-        ...pickN('Accesorio', 2)
-      ];
-
-      const extras = [
-        { id: 'ex_1', label: `Ropa interior y calcetines (${days + 1} pares)`, done: false },
-        { id: 'ex_2', label: 'Neceser y artículos de aseo personal', done: false },
-        { id: 'ex_3', label: 'Cargadores y documentos de viaje', done: false }
-      ];
-
-      activeSuitcase = {
-        dest, days, type,
-        items: [
-          ...selected.map(g => ({ id: g.id, label: `${g.name} (${g.category})`, done: false })),
-          ...extras
-        ]
-      };
-      await dbPut('meta', { key: 'suitcase', value: activeSuitcase });
-      renderSuitcase();
-      toast('Maleta cápsula creada');
-    }
-
-    function renderSuitcase() {
-      const wrap = document.getElementById('suitcaseContainer');
-      if (!activeSuitcase) { wrap.innerHTML = ''; return; }
-      const doneCount = activeSuitcase.items.filter(i => i.done).length;
-      wrap.innerHTML = `
-        <div class="card">
-          <div class="section-head" style="margin-bottom:8px">
-            <div>
-              <h3 style="margin:0;font-size:16px">Maleta: ${escapeHtml(activeSuitcase.dest)}</h3>
-              <small style="color:var(--muted)">${activeSuitcase.days} días · ${activeSuitcase.type} · ${doneCount}/${activeSuitcase.items.length} empacados</small>
-            </div>
-            <button class="btn btn-danger btn-sm" onclick="clearSuitcase()">Borrar</button>
-          </div>
-          <div>
-            ${activeSuitcase.items.map((it, idx) => `
-              <label class="check-row ${it.done ? 'done' : ''}" style="margin:0;cursor:pointer">
-                <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleSuitcaseItem(${idx})" />
-                <span>${escapeHtml(it.label)}</span>
-              </label>`).join('')}
-          </div>
-        </div>`;
-    }
-
-    async function toggleSuitcaseItem(idx) {
-      activeSuitcase.items[idx].done = !activeSuitcase.items[idx].done;
-      await dbPut('meta', { key: 'suitcase', value: activeSuitcase });
-      renderSuitcase();
-    }
-    async function clearSuitcase() {
-      activeSuitcase = null;
-      await dbDelete('meta', 'suitcase');
-      renderSuitcase();
-    }
-
-    // --- DATOS Y RESPALDO ---
-    async function openDataModal() {
-      const payload = JSON.stringify({ garments, favorites, activeSuitcase, weeklyPlan, wearHistory });
-      const kb = (new Blob([payload]).size / 1024).toFixed(1);
-      document.getElementById('storageStats').textContent = `${garments.length} prendas, ${favorites.length} favoritos, ${wearHistory.length} usos (~${kb} KB)`;
-      const statusEl = document.getElementById('pwaStatusLine');
-      if (statusEl) {
-        const swReady = 'serviceWorker' in navigator && Boolean(navigator.serviceWorker.controller);
-        const appMode = isStandaloneMode() ? ' · App instalada ✓' : '';
-        let quotaTxt = '';
-        try {
-          if (navigator.storage && navigator.storage.estimate) {
-            const est = await navigator.storage.estimate();
-            if (est.quota) {
-              const usedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
-              const quotaMb = Math.round(est.quota / (1024 * 1024));
-              quotaTxt = ` · Uso navegador: ${usedMb} MB / ${quotaMb} MB`;
-            }
-          }
-        } catch (_) {}
-        statusEl.textContent = `Modo offline (PWA): ${swReady ? 'Activo ✓' : 'Instalándose o sin HTTPS'}${appMode}${quotaTxt}`;
-      }
-      updateInstallButtons();
-      document.getElementById('dataModal').classList.add('open');
-    }
-
-    function exportBackup() {
-      const data = { version: 2, exportedAt: new Date().toISOString(), garments, favorites, activeSuitcase, weeklyPlan, wearHistory };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `armario-respaldo-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      toast('Respaldo descargado');
-    }
-
-    function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!Array.isArray(parsed.garments)) throw new Error('Formato inválido');
-          await dbClear('garments');
-          await dbClear('favorites');
-          for (const g of parsed.garments) await dbPut('garments', g);
-          for (const f of (parsed.favorites || [])) await dbPut('favorites', f);
-          if (parsed.activeSuitcase) await dbPut('meta', { key: 'suitcase', value: parsed.activeSuitcase });
-          if (parsed.weeklyPlan) await dbPut('meta', { key: 'weeklyPlan', value: parsed.weeklyPlan });
-          if (parsed.wearHistory) await dbPut('meta', { key: 'wearHistory', value: parsed.wearHistory });
-          await init();
-          closeModal('dataModal');
-          toast('Respaldo restaurado');
-        } catch (err) {
-          toast('Archivo de respaldo no válido');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    async function clearAllData() {
-      if (!confirm('¿Borrar todas tus prendas, favoritos, semana, historial y maleta de este dispositivo?')) return;
-      await dbClear('garments');
-      await dbClear('favorites');
-      await dbClear('meta');
-      garments = []; favorites = []; activeSuitcase = null; weeklyPlan = {}; wearHistory = [];
-      closeModal('dataModal');
-      renderAll();
-      toast('Datos locales eliminados');
-    }
-
-    function saveGeminiKey() {
-      const k = document.getElementById('geminiKeyInput').value.trim();
-      if (k) localStorage.setItem('gemini_api_key', k);
-      else localStorage.removeItem('gemini_api_key');
-      updateAiButtonVisibility();
-      toast(k ? 'API Key guardada en este navegador' : 'API Key eliminada');
-    }
-
-    // --- INTEGRACIÓN OPCIONAL GEMINI ---
-    async function analyzePhotoWithGemini() {
-      if (!navigator.onLine) {
-        toast('Sin conexión: completa los campos manualmente');
-        return;
-      }
-      const key = localStorage.getItem('gemini_api_key');
-      if (!key || !pendingPhotoBase64 || pendingPhotoBase64.startsWith('data:image/svg')) {
-        toast('Sube una foto real y configura tu API Key primero');
-        return;
-      }
-      const b64 = pendingPhotoBase64.split(',')[1];
-      toast('Analizando prenda con Gemini...');
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: 'Identifica esta prenda en español. Responde SOLO JSON válido con las claves: name (corto), category (Superior|Inferior|Abrigo|Calzado|Accesorio), style (Formal|Smart Casual|Casual|Deportivo), colorName (Blanco|Negro|Azul marino|Celeste|Gris|Beige|Café|Verde oliva|Burdeo|Otro).' },
-                { inline_data: { mime_type: 'image/jpeg', data: b64 } }
-              ]
-            }]
-          })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const jsonMatch = txt.match(/\{[\s\S]*\}/);
-        if (jsonMatch) {
-          const obj = JSON.parse(jsonMatch[0]);
-          if (obj.name) document.getElementById('itemName').value = obj.name;
-          if (obj.category) document.getElementById('itemCategory').value = obj.category;
-          if (obj.style) document.getElementById('itemStyle').value = obj.style;
-          if (obj.colorName) { document.getElementById('itemColorName').value = obj.colorName; syncColorHex(); }
-          toast('Campos completados con IA');
-        }
-      } catch (e) {
-        toast('No se pudo conectar con Gemini');
-      }
-    }
-
-    async function askGeminiForOutfit(key, pool, occasion, weather) {
-      const catalog = pool.map(g => ({ id: g.id, name: g.name, category: g.category, style: g.style, color: g.colorName, usos: g.wearCount || 0 }));
-      const extraTemp = detectedWeatherMeta ? ` (${detectedWeatherMeta.temp}°C, ${detectedWeatherMeta.desc})` : '';
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text: `Eres un estilista profesional. Elige un outfit usando SOLO prendas limpias de este catálogo: ${JSON.stringify(catalog)}. Ocasión: ${occasion}. Clima: ${weather}${extraTemp}. Prioriza prendas con menos usos si combinan bien. Responde SOLO JSON: {"ids":["id1","id2",...],"note":"explicación breve en español"}`
-            }]
-          }]
-        })
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const jsonMatch = txt.match(/\{[\s\S]*\}/);
-      return jsonMatch ? JSON.parse(jsonMatch[0]) : null;
-    }
-
-    // --- ARMADO DE EJEMPLO CON SVG LIMPIOS ---
-    function makeSvgGarment(category, hex) {
-      let path = '';
-      if (category === 'Superior') path = 'M70 50 L100 35 L156 35 L186 50 L215 95 L188 112 L172 88 L172 210 L84 210 L84 88 L68 112 L41 95 Z';
-      else if (category === 'Inferior') path = 'M82 40 L174 40 L182 215 L140 215 L128 115 L116 215 L74 215 Z';
-      else if (category === 'Abrigo') path = 'M68 48 L106 32 L128 62 L150 32 L188 48 L220 110 L190 124 L176 95 L178 216 L78 216 L80 95 L66 124 L36 110 Z';
-      else if (category === 'Calzado') path = 'M55 155 C55 130 85 110 115 110 L145 140 L200 150 C215 154 215 182 195 184 L55 184 Z';
-      else path = 'M118 48 L138 48 L134 74 L144 185 L128 212 L112 185 L122 74 Z';
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-        <rect width="256" height="256" fill="#F8F7F5"/>
-        <path d="${path}" fill="${hex}" stroke="#1C1B1A" stroke-opacity="0.18" stroke-width="5" stroke-linejoin="round"/>
-      </svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
-    async function loadSampleWardrobe() {
-      const samples = [
-        ['Camisa Oxford Blanca', 'Superior', 'Formal', 'Blanco', '#F4F4F0'],
-        ['Camisa Celeste Manga Larga', 'Superior', 'Smart Casual', 'Celeste', '#8FB4D9'],
-        ['Polera Piqué Azul Marino', 'Superior', 'Casual', 'Azul marino', '#1F324D'],
-        ['Camisa Arena Lino', 'Superior', 'Smart Casual', 'Beige', '#D7C7B2'],
-        ['Pantalón Chino Beige', 'Inferior', 'Smart Casual', 'Beige', '#D7C7B2'],
-        ['Pantalón de Vestir Gris', 'Inferior', 'Formal', 'Gris', '#7E8287'],
-        ['Jeans Azul Oscuro', 'Inferior', 'Casual', 'Azul marino', '#24354F'],
-        ['Blazer Azul Marino', 'Abrigo', 'Formal', 'Azul marino', '#1F324D'],
-        ['Chaleco Punto Verde Oliva', 'Abrigo', 'Smart Casual', 'Verde oliva', '#596649'],
-        ['Zapatos Derby Café', 'Calzado', 'Formal', 'Café', '#6E4B32'],
-        ['Zapatillas Minimalistas Blancas', 'Calzado', 'Casual', 'Blanco', '#F0EFEA'],
-        ['Corbata Seda Burdeo', 'Accesorio', 'Formal', 'Burdeo', '#6D2832']
-      ];
-      for (let i = 0; i < samples.length; i++) {
-        const [name, category, style, colorName, colorHex] = samples[i];
-        const item = {
-          id: 'sample_' + i + '_' + Date.now(),
-          name, category, style, colorName, colorHex,
-          inLaundry: false, wearCount: 0, lastWorn: null,
-          image: makeSvgGarment(category, colorHex),
-          createdAt: Date.now() + i
-        };
-        await dbPut('garments', item);
-        garments.push(item);
-      }
-      closeModal('dataModal');
-      renderAll();
-      toast('12 prendas de ejemplo cargadas');
-    }
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-
-    initInstallPrompt();
-    registerServiceWorker();
-    init();
-  </script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
